@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextStep Solutions</title>
+<link rel="icon" href="icon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0f;
+    --ink-2: #3a3a4a;
+    --ink-3: #7a7a90;
+    --surface: #f5f4f0;
+    --white: #ffffff;
+    --accent: #1a1aff;
+    --accent-light: #e8e8ff;
+    --teal: #00c9a7;
+    --teal-light: #e0faf5;
+    --coral: #ff4d4d;
+    --coral-light: #fff0f0;
+    --gold: #f5a623;
+    --gold-light: #fff8ec;
+    --border: rgba(10,10,15,0.09);
+    --r: 16px;
+    --r-sm: 8px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(245,244,240,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 800;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500; color: var(--ink-2);
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 4rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-light); color: var(--accent);
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.8s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800; line-height: 1.02;
+    letter-spacing: -0.04em;
+    max-width: 820px;
+    color: var(--ink);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: normal; color: var(--accent);
+    position: relative;
+  }
+  .hero-title em::after {
+    content: '';
+    position: absolute; left: 0; bottom: 4px; right: 0; height: 4px;
+    background: var(--accent); border-radius: 2px; opacity: 0.25;
+  }
+  .hero-sub {
+    margin-top: 1.5rem; max-width: 520px;
+    font-size: 1.1rem; font-weight: 300; color: var(--ink-2);
+    line-height: 1.75;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    margin-top: 2.5rem; display: flex; gap: 1rem; align-items: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,26,255,0.25);
+  }
+  .btn-ghost {
+    color: var(--ink); font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 0.7rem; }
+  .hero-badge-group {
+    margin-top: 4rem; display: flex; gap: 2rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-badge {
+    display: flex; flex-direction: column;
+    border-left: 2px solid var(--accent); padding-left: 1rem;
+  }
+  .hero-badge strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 800; color: var(--ink);
+  }
+  .hero-badge span { font-size: 0.8rem; color: var(--ink-3); }
+  /* decorative grid */
+  .hero-grid {
+    position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+    width: 500px; height: 500px; opacity: 0.04;
+    background-image:
+      linear-gradient(var(--ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-blob {
+    position: absolute; right: 6rem; top: 50%; transform: translateY(-50%);
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, var(--accent-light), transparent 70%);
+    pointer-events: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.1; color: var(--ink);
+    max-width: 560px;
+  }
+  .section-desc {
+    margin-top: 1rem; max-width: 500px;
+    font-size: 1rem; font-weight: 300;
+    color: var(--ink-2); line-height: 1.8;
+  }
+
+  /* ── TICKER STRIP ── */
+  .ticker {
+    background: var(--ink); color: var(--white);
+    padding: 0.85rem 0; overflow: hidden;
+  }
+  .ticker-inner {
+    display: flex; gap: 0;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 1rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0 2rem;
+  }
+  .ticker-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+  .services-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 3rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--surface);
+    border-radius: var(--r); padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(10,10,15,0.08);
+  }
+  .service-card:nth-child(2) { background: var(--ink); }
+  .service-card:nth-child(2) .service-title { color: var(--white); }
+  .service-card:nth-child(2) .service-desc { color: rgba(255,255,255,0.55); }
+  .service-card:nth-child(2) .service-tag { background: rgba(255,255,255,0.12); color: var(--white); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.5rem;
+  }
+  .icon-bpo { background: var(--teal-light); }
+  .icon-digital { background: var(--ink); }
+  .icon-consult { background: var(--gold-light); }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.9rem; color: var(--ink-2);
+    line-height: 1.75; margin-bottom: 1.5rem;
+  }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .service-tag {
+    background: var(--white); border: 1px solid var(--border);
+    color: var(--ink-2); font-size: 0.75rem; font-weight: 500;
+    padding: 0.3rem 0.75rem; border-radius: 100px;
+    letter-spacing: 0.01em;
+  }
+  .service-arrow {
+    position: absolute; right: 1.5rem; top: 1.5rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: var(--ink-3);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .service-card:hover .service-arrow {
+    background: var(--accent); color: var(--white); border-color: transparent;
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--surface); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; margin-top: 3rem;
+  }
+  .why-visual {
+    position: relative; border-radius: var(--r); overflow: hidden;
+    background: var(--ink); aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-visual-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 2rem;
+    width: 100%;
+  }
+  .why-mini-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--r-sm); padding: 1.25rem;
+  }
+  .why-mini-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem; font-weight: 800; color: var(--white);
+    letter-spacing: -0.03em;
+  }
+  .why-mini-num span { color: var(--accent); }
+  .why-mini-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 0.25rem; }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; border-radius: var(--r);
+    background: var(--white); border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .why-item:hover { transform: translateX(6px); }
+  .why-item-icon {
+    width: 36px; height: 36px; border-radius: var(--r-sm);
+    background: var(--accent-light); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .why-item-content h4 {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;
+  }
+  .why-item-content p { font-size: 0.85rem; color: var(--ink-2); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--white); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 3rem; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%; height: 1px;
+    background: var(--border);
+  }
+  .process-step { padding: 0 1rem; text-align: center; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1rem; font-weight: 800;
+    color: var(--ink); margin-bottom: 1.25rem;
+    position: relative; z-index: 1;
+    transition: background 0.2s, color 0.2s;
+  }
+  .process-step:hover .step-num { background: var(--accent); color: var(--white); border-color: transparent; }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.85rem; color: var(--ink-2); line-height: 1.7; }
+
+  /* ── CTA ── */
+  #contact {
+    background: var(--ink); color: var(--white);
+    text-align: center; padding: 8rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #contact .section-label { color: rgba(255,255,255,0.5); }
+  #contact .section-title { color: var(--white); margin: 0 auto; }
+  #contact .section-desc { color: rgba(255,255,255,0.55); margin: 1rem auto 0; text-align: center; }
+  .cta-blob-1 {
+    position: absolute; left: -120px; top: -120px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.12; pointer-events: none;
+  }
+  .cta-blob-2 {
+    position: absolute; right: -80px; bottom: -80px;
+    width: 350px; height: 350px; border-radius: 50%;
+    background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+    opacity: 0.1; pointer-events: none;
+  }
+  .cta-actions { margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; }
+  .btn-cta-primary {
+    background: var(--accent); color: var(--white);
+    padding: 0.9rem 2.2rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(26,26,255,0.4);
+  }
+  .btn-cta-ghost {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+    padding: 0.9rem 2.2rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 400;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .btn-cta-ghost:hover { background: rgba(255,255,255,0.08); }
+  .cta-social {
+    margin-top: 3rem; display: flex; justify-content: center;
+    align-items: center; gap: 1.5rem;
+  }
+  .cta-social span { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+  .social-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.7); font-size: 0.85rem; font-weight: 400;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .social-link:hover { color: var(--white); }
+  .social-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  footer .footer-logo {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 800;
+    color: var(--white); text-decoration: none;
+  }
+  footer .footer-logo span { color: var(--accent); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    #contact { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Next<span>Step<span> Solutions</span></span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <a href="mailto:nextstep.solutions.offl@gmail.com" class="nav-cta">Contact Us →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-eyebrow">Your Problem — Our Solution</div>
+
+  <h1 class="hero-title">
+  Your NextStep for your
+  <em>business.</em>.
+  </h1>
+
+  <p class="hero-sub">
+   Still using manual techniques and human resources that make errors. — replacing them with smart, scalable digital solutions tailored to your business.
+  </p>
+
+  <div class="hero-actions">
+    <a href="mailto:nextstep.solutions.offl@gmail.com" class="btn-primary">Start a Project</a>
+    <a href="#services" class="btn-ghost">Explore Services <span>→</span></a>
+  </div>
+
+  <div class="hero-badge-group">
+    <div class="hero-badge">
+      <strong>BPO</strong>
+      <span>& KPO Services</span>
+    </div>
+    <div class="hero-badge">
+      <strong>IT</strong>
+      <span>Development</span>
+    </div>
+    <div class="hero-badge">
+      <strong>Business Consultation</strong>
+      <span>Digital Solutions</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item"><span class="ticker-dot"></span>Customer Support Automation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Data Entry & Annotation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Software Development</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Email Automation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>IT Consultation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Document Processing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Business Transformation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Customer Support Automation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Data Entry & Annotation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Software Development</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Email Automation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>IT Consultation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Document Processing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Business Transformation</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <h2 class="section-title reveal reveal-delay-1">Our Services</h2>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <!-- Card 1 -->
+    <div class="service-card reveal">
+      <div class="service-icon icon-bpo">🤝</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">BPO / KPO Services</h3>
+      <p class="service-desc">End-to-end business process outsourcing with a focus on quality, speed, and accuracy — so you can focus on growth.</p>
+      <div class="service-tags">
+        <span class="service-tag">Customer Support</span>
+        <span class="service-tag">Email Automation</span>
+        <span class="service-tag">Data Entry</span>
+        <span class="service-tag">Image Annotation</span>
+        <span class="service-tag">Document Processing</span>
+      </div>
+    </div>
+
+    <!-- Card 2 (dark featured) -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon icon-digital" style="background:rgba(255,255,255,0.1);">💻</div>
+      <div class="service-arrow" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.4);">↗</div>
+      <h3 class="service-title">Digital Solutions</h3>
+      <p class="service-desc">From concept to deployment — custom software, web platforms, and IT systems that solve real business problems.</p>
+      <div class="service-tags">
+        <span class="service-tag">IT Project Development</span>
+        <span class="service-tag">Software Engineering</span>
+        <span class="service-tag">System Design</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon icon-consult">⚡</div>
+      <div class="service-arrow">↗</div>
+      <h3 class="service-title">IT Consultation</h3>
+      <p class="service-desc">Strategic technology guidance to modernize your workflows, infrastructure, and operations with the right tools.</p>
+      <div class="service-tags">
+        <span class="service-tag">Tech Strategy</span>
+        <span class="service-tag">Roadmapping</span>
+        <span class="service-tag">Implementation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <span class="section-label reveal">Why NextStep Solutions</span>
+  <div class="why-grid">
+    <div>
+      <h2 class="section-title reveal reveal-delay-1">Unique solutions for real business challenges</h2>
+      <p class="section-desc reveal reveal-delay-2">We don't do off-the-shelf. Every solution we build starts with understanding your specific workflow, then engineering the smartest path forward.</p>
+
+      <ul class="why-list" style="margin-top:2rem;">
+        <li class="why-item reveal">
+          <div class="why-item-icon">🎯</div>
+          <div class="why-item-content">
+            <h4>Problem-first thinking</h4>
+            <p>We diagnose before prescribing — ensuring every solution fits your actual context, not a template.</p>
+          </div>
+        </li>
+        <li class="why-item reveal reveal-delay-1">
+          <div class="why-item-icon">⚙️</div>
+          <div class="why-item-content">
+            <h4>End-to-end execution</h4>
+            <p>From strategy through deployment, we own the entire delivery — no handoffs, no gaps.</p>
+          </div>
+        </li>
+        <li class="why-item reveal reveal-delay-2">
+          <div class="why-item-icon">📈</div>
+          <div class="why-item-content">
+            <h4>Built to scale with you</h4>
+            <p>Solutions designed for where you're going, not just where you are today.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    
+
+    <div class="why-visual reveal">
+        <img src ="Solutions.png">
+      </div>
+    </div>
+      <div class="why-grid">
+    
+    
+    <div style="padding: 0 4rem 6rem;">
+  <section id ="projects">    
+  <h2 class="section-title reveal reveal-delay-1">Projects</h2>
+  <p class="section-desc reveal reveal-delay-2" style="margin-bottom: 2rem;">That we worked for & made them succeed in their business.</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+
+    <div class="why-item reveal" style="flex-direction: column; align-items: flex-start; padding: 1.5rem;">
+      <div class="why-item-content" style="width: 100%;">
+        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">NextStep.lk</h4>
+        <p style="font-size: 0.85rem; color: var(--ink-2); line-height: 1.7;">
+          NextStep.lk is an ATS Resume Builder company. Based in Colombo, Srilanka, where they initially used manually get orders from WhatsApp and track it on old technique. So they came to us and we built an inbuilt order management system with ATS friendly resume builder.
+          <br/><br/>
+          <strong>Website link</strong><br/>
+          <a href="https://nextstep-lk-dun.vercel.app/" style="color: var(--accent); font-size: 0.8rem;">https://nextstep-lk-dun.vercel.app/</a>
+        </p>
+        <iframe src="https://nextstep-lk-dun.vercel.app/" width="480px" height="480px">
+          style="border: none; border-radius: 10px; margin-top: 1rem; display: block;"></iframe>
+      </div>
+    </div>
+
+    <div class="why-item reveal reveal-delay-1" style="flex-direction: column; align-items: flex-start; padding: 1.5rem;">
+      <div class="why-item-content" style="width: 100%;">
+        <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">MyBill | Smart Invoice</h4>
+        <p style="font-size: 0.85rem; color: var(--ink-2); line-height: 1.7;">
+          MyBill is a smart invoicing platform that simplifies billing for businesses. Generate professional invoices, track payments, and manage clients — all in one place. A clean, modern solution built for speed and ease of use.
+          <br/><br/>
+          <strong>Demo link</strong><br/>
+          <a href="https://mybill-mocha.vercel.app/" style="color: var(--accent); font-size: 0.8rem;">https://mybill-mocha.vercel.app/</a>
+        </p>
+        <iframe src="https://mybill-mocha.vercel.app/" width="480px" height="480px">
+          style="border: none; border-radius: 10px; margin-top: 1rem; display: block;"></iframe>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact">
+  <div class="cta-blob-1"></div>
+  <div class="cta-blob-2"></div>
+  <span class="section-label">Ready to Transform?</span>
+  <h2 class="section-title">Let's build solution for your problem</h2>
+  <p class="section-desc">Stop losing time to manual operations. Tell us your challenge — we'll build the solution.</p>
+
+  <div class="cta-actions">
+    <a href="mailto:nextstep.solutions.offl@gmail.com" class="btn-cta-primary">Email Us Directly</a>
+    <a href="https://www.instagram.com/nextstep.solutions.official/" target="_blank" rel="noopener" class="btn-cta-ghost">Follow on Social Media</a>
+  </div>
+
+  <div class="cta-social">
+    <span>Find us on</span>
+    <a href="https://www.instagram.com/nextstep.solutions.official/" target="_blank" rel="noopener" class="social-link">
+      <div class="social-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+        </svg>
+      </div>
+      @Instagram
+    </a>
+    <a href="mailto:nextstep.solutions.offl@gmail.com" class="social-link">
+      <div class="social-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+        </svg>
+      </div>
+      nextstep.solutions.offl@gmail.com
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Next<span>Step</span> Solutions</a>
+  <p>© 2026 NextStep Solutions. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Ticker duplicate for seamless loop
+  const ticker = document.getElementById('ticker');
+  ticker.innerHTML += ticker.innerHTML;
+</script>
+</body>
+</html>
